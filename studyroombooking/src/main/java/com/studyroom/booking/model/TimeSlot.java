@@ -1,11 +1,25 @@
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+/**
+ * Represents an immutable time interval.
+ *
+ * The interval includes its start and excludes its end.
+ * Therefore, adjacent time slots do not overlap.
+ */
 public final class TimeSlot {
 
     private final LocalDateTime start;
-    private final LocalDateTime end;
-
+    private final LocalDateTime end
+    
+    /**
+     * Creates a valid time slot.
+     *
+     * @param start the beginning of the interval
+     * @param end the end of the interval
+     * @throws NullPointerException if either argument is null
+     * @throws IllegalArgumentException if end is not after start
+     */
     public TimeSlot(LocalDateTime start, LocalDateTime end) {
         this.start = Objects.requireNonNull(
                 start, "Start time cannot be null");
@@ -24,7 +38,13 @@ public final class TimeSlot {
     public LocalDateTime getEnd() {
         return end;
     }
-
+    
+    /**
+     * Checks whether this interval overlaps another interval.
+     *
+     * @param other the interval to compare
+     * @return true if the intervals overlap
+     */
     public boolean overlaps(TimeSlot other) {
 
         Objects.requireNonNull(other, "TimeSlot cannot be null");
