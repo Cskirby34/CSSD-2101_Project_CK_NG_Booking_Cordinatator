@@ -1,1 +1,11 @@
 
+/**
+ * Represents the lifecycle states of a booking.
+ */
+public enum BookingStatus {
+
+    PENDING,
+    CONFIRMED,
+    CANCELLED,
+    COMPLETED
+}
