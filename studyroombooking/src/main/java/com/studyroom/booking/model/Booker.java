@@ -1,0 +1,49 @@
+
+import java.util.Objects;
+
+/**
+ * Represents a person who can make room bookings.
+ */
+public final class Booker {
+
+    private final String bookerId;
+    private final String name;
+    private final String email;
+
+    public Booker(String bookerId, String name, String email) {
+
+        this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null");
+
+        this.name = Objects.requireNonNull(name, "Name cannot be null");
+
+        this.email = Objects.requireNonNull(email, "Email cannot be null");
+
+        if (bookerId.isBlank()) {
+            throw new IllegalArgumentException("Booker ID cannot be blank");
+        }
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be blank");
+        }
+
+        if (email.isBlank() || !email.contains("@")) {
+            throw new IllegalArgumentException("Invalid email address");
+        }
+    }
+
+    public String getBookerId() {
+        return bookerId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + email + ")";
+    }
+}
