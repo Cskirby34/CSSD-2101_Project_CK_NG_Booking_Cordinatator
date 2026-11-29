@@ -43,6 +43,13 @@ public final class Booking{
     public BookingStatus getStatus() {
         return status;
     }
+  public void confirm() {
+    if (status != BookingStatus.PENDING) {
+        throw new IllegalStateException("Only pending bookings can be confirmed");
+      }
+
+        status = BookingStatus.CONFIRMED;
+    }
 
   public void cancel(){
     if (status==BookingStatus.CANCELLED){
