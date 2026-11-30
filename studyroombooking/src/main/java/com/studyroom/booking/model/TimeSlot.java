@@ -10,7 +10,7 @@ import java.util.Objects;
 public final class TimeSlot {
 
     private final LocalDateTime start;
-    private final LocalDateTime end
+    private final LocalDateTime end;
     
     /**
      * Creates a valid time slot.
