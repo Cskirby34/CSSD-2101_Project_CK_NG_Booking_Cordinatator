@@ -31,10 +31,15 @@ public final class TimeSlot {
         }
     }
 
+    /**
+     * Return the start time for the booking.
+     */
     public LocalDateTime getStart() {
         return start;
     }
-
+    /**
+     * Return the end time for the booking.
+     */
     public LocalDateTime getEnd() {
         return end;
     }
