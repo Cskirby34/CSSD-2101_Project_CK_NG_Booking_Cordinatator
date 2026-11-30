@@ -14,18 +14,25 @@ public final class Booking{
   private BookingStatus status;
   
   /**
-  * Creates a confirmed booking.
+  * Creates a pending booking.
+  *
+  * @param bookingId unique booking identifier
+  * @param room that is being reserved
+  * @param booker the person making the reservation
+  * @param timeSlot the request reservation time
+  * @throws NullPointerException if an argument is null
+  * @throws IllegalArgumentException if argument is blank
   */
   public Booking(String bookingId, Room room, Booker booker, TimeSlot timeSlot) {
-        this.bookingId = Objects.requireNonNull(bookingId, "Booking ID cannot be null");
+        this.bookingId = Objects.requireNonNull(bookingId, "Booking ID cannot be null").strip();
         if (bookingId.isBlank()) {
             throw new IllegalArgumentException("Booking ID cannot be blank");
         }
 
-        this.room = Objects.requireNonNull(room, "Room cannot be null");
-        this.booker = Objects.requireNonNull(booker, "Booker cannot be null");
-        this.timeSlot = Objects.requireNonNull(timeSlot, "Time slot cannot be null");
-        this.status = BookingStatus.CONFIRMED;
+        this.room = Objects.requireNonNull(room);
+        this.booker = Objects.requireNonNull(booker);
+        this.timeSlot = Objects.requireNonNull(timeSlot);
+        this.status = BookingStatus.CPENDING;
     }
   
   public String getBookingId() {
@@ -43,14 +50,23 @@ public final class Booking{
     public BookingStatus getStatus() {
         return status;
     }
+
+  /**
+   *confrim the pending booking
+   * @throws IllegalArgumentException if status is not PENDING
+   */
   public void confirm() {
     if (status != BookingStatus.PENDING) {
         throw new IllegalStateException("Only pending bookings can be confirmed");
       }
 
-        status = BookingStatus.CONFIRMED;
+      status = BookingStatus.CONFIRMED;
     }
-
+  
+  /**
+   * cancels the person booking
+   * @throws IllegalArgumentException if BookingStatus is not PENDING
+   */
   public void cancel(){
     if (status==BookingStatus.CANCELLED){
       return;
@@ -60,10 +76,14 @@ public final class Booking{
     }
     status = BookingStatus.CANCELLED;
   }
-  
+
+  /**
+   * marks a booking that is completed
+   * @throws IllegalArgumentException if status is not CONFRIMED
+   */
   public void completed(){
     
-    if (status != BookingStatus.CONFRIMED){
+    if (status != BookingStatus.CONFIRMED){
       throw new IllegalArgumentException("Only Confrimed booking can be completed");
     }
     status = BookingStatus.COMPLETED;
