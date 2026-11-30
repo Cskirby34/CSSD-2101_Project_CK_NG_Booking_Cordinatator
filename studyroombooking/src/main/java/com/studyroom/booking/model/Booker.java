@@ -9,7 +9,9 @@ public final class Booker {
     private final String bookerId;
     private final String name;
     private final String email;
-
+    /**
+     *
+     */
     public Booker(String bookerId, String name, String email) {
 
         this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null");
@@ -25,7 +27,7 @@ public final class Booker {
             throw new IllegalArgumentException("Name cannot be blank");
         }
 
-        if (email.isBlank() || !email.contains("@")) {
+        if (email.isBlank() || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new IllegalArgumentException("Invalid email address");
         }
     }
