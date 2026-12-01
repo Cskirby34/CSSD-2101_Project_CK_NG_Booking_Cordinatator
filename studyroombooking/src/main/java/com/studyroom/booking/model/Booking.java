@@ -57,7 +57,7 @@ public final class Booking{
    */
   public void confirm() {
     if (status != BookingStatus.PENDING) {
-        throw new IllegalStateException("Only pending bookings can be confirmed");
+        throw new IllegalArgumentException(("Only pending bookings can be confirmed");
       }
 
       status = BookingStatus.CONFIRMED;
@@ -81,7 +81,7 @@ public final class Booking{
    * marks a booking that is completed
    * @throws IllegalArgumentException if status is not CONFRIMED
    */
-  public void completed(){
+  public void complete(){
     
     if (status != BookingStatus.CONFIRMED){
       throw new IllegalArgumentException("Only Confrimed booking can be completed");
