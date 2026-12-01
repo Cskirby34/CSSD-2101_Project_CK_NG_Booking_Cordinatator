@@ -32,7 +32,7 @@ public final class Booking{
         this.room = Objects.requireNonNull(room);
         this.booker = Objects.requireNonNull(booker);
         this.timeSlot = Objects.requireNonNull(timeSlot);
-        this.status = BookingStatus.CPENDING;
+        this.status = BookingStatus.PENDING;
     }
   
   public String getBookingId() {
@@ -71,7 +71,7 @@ public final class Booking{
     if (status==BookingStatus.CANCELLED){
       return;
     }
-    if (status != BookingStatus.CONFRIMED){
+    if (status != BookingStatus.CONFIRMED){
       throw new IllegalArgumentException("Only Confrimed booking can be cancelled");
     }
     status = BookingStatus.CANCELLED;
