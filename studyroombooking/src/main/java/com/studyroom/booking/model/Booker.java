@@ -43,6 +43,19 @@ public final class Booker {
     public String getEmail() {
         return email;
     }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Booker other)) return false;
+
+        return bookerId.equals(other.bookerId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookerId);
+    }
 
     @Override
     public String toString() {
