@@ -88,6 +88,23 @@ public final class Booking{
     }
     status = BookingStatus.COMPLETED;
   }
+  @Override
+  public boolean equals(Object obj) {
+      if (this == obj) {
+        return true;
+      }
+
+      if (!(obj instanceof Booking other)) {
+          return false;
+      }
+
+      return bookingId.equals(other.bookingId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookingId);
+    }
 
   @Override
   public String toString(){
