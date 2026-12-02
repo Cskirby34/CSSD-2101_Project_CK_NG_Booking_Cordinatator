@@ -9,5 +9,5 @@ public interface BookingRepositroy {
 
   Optional<Booking> findById(String bookingId);
 
-  List<Booking> findOverlappingBooking(String roomId, TimeSlot requestedSlot);
+  List<Booking> findOverLappingBookings(String roomId, TimeSlot requestedSlot);
 }
