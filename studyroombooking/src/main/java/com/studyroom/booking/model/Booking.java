@@ -57,11 +57,11 @@ public final class Booking{
    */
   public void confirm() {
     if (status != BookingStatus.PENDING) {
-        throw new IllegalArgumentException(("Only pending bookings can be confirmed");
+        throw new IllegalArgumentException("Only pending bookings can be confirmed");
       }
 
       status = BookingStatus.CONFIRMED;
-    }
+  }
   
   /**
    * cancels the person booking
@@ -88,23 +88,24 @@ public final class Booking{
     }
     status = BookingStatus.COMPLETED;
   }
+  
   @Override
   public boolean equals(Object obj) {
-      if (this == obj) {
-        return true;
-      }
-
-      if (!(obj instanceof Booking other)) {
-          return false;
-      }
-
-      return bookingId.equals(other.bookingId);
+    if (this == obj) {
+      return true;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(bookingId);
+    if (!(obj instanceof Booking other)) {
+        return false;
     }
+
+    return bookingId.equals(other.bookingId);
+  }
+
+  @Override
+  public int hashCode() {
+      return Objects.hash(bookingId);
+  }
 
   @Override
   public String toString(){
@@ -115,4 +116,5 @@ public final class Booking{
                 ", timeSlot=" + timeSlot +
                 ", status=" + status +'}';
   }
+
 }
