@@ -6,13 +6,13 @@ public final class Room {
   private final String name;
   private final int capacity;
   private final Set<String> features;
-  private final TimeSlot OpeningHours;
+  private final TimeSlot openingHours;
 
     public Room(String roomId, String name, int capacity, Set<String> features, TimeSlot OpeningHours){
       this.roomId = Objects.requireNonNull(roomId, "Room id can not be null").strip();
       this.name = Objects.requireNonNull(name, "name can not be null").strip();
 
-      if (roomId.isBlank() || name.isBlank()){
+      if (this.roomId.isBlank() || this.name.isBlank()){
         throw new IllegalArgumentException("Room id or name must no be blank.");
       }
       if (capacity<=0) throw new IllegalArgumentException("Capacity must be greater then zero");
@@ -49,7 +49,7 @@ public final class Room {
      */
     public boolean isOpenDuring(TimeSlot requestedTime){
          Objects.requireNonNull(requestedTime, "Requested time cannot be null");
-         return !requestedSlot.getStart().isBefore(openingHours.getStart()) && !requestedTime.getEnd().isAfter(openingHours.getEnd());
+         return !requestedTime.getStart().isBefore(openingHours.getStart()) && !requestedTime.getEnd().isAfter(openingHours.getEnd());
     }
   
 }
