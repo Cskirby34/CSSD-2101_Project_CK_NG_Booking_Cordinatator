@@ -50,7 +50,7 @@ public final class Room {
     /**
      * Checks weather the request room has the nessary features
      */
-    public boolean requiredFeatures(set<String> requiredFeatures){
+    public boolean hasRequiredFeatures(set<String> requiredFeatures){
          Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
          return features.containAll(requiredFeatures);
     }
