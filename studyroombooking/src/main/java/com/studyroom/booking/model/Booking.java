@@ -25,7 +25,8 @@ public final class Booking{
   */
   public Booking(String bookingId, Room room, Booker booker, TimeSlot timeSlot) {
         this.bookingId = Objects.requireNonNull(bookingId, "Booking ID cannot be null").strip();
-        if (bookingId.isBlank()) {
+    
+        if (this.bookingId.isBlank()) {
             throw new IllegalArgumentException("Booking ID cannot be blank");
         }
 
