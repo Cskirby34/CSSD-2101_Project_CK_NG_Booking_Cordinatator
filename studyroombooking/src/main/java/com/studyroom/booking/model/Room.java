@@ -10,7 +10,7 @@ public final class Room {
   private final set<String> features;
   private final TimeSlot OpeningHours;
 
-    public room(String roomId, String name, int capacity, set<String> features, TimeSlot OpenoingHours){
+    public Room(String roomId, String name, int capacity, Set<String> features, TimeSlot OpeningHours){
       this.roomId = Objects.requireNonNull(roomId, "Room id can not be null");
       this.name = Objects.requireNonNull(name, "name can not be null");
       this.roomId = Objects.requireNonNull(roomId, "Room id can not be null");
@@ -61,7 +61,7 @@ public final class Room {
      */
     public boolean isOpenDuring(TimeSlot requestedTime){
          Objects.requireNonNull(requestedTime, "Requested time cannot be null");
-         return !requestedSlot.getStart().isBefore(openingHours.getStart()) && !requestedSlot.getEnd().isAfter(openingHours.getEnd());
+         return !requestedSlot.getStart().isBefore(openingHours.getStart()) && !requestedTime.getEnd().isAfter(openingHours.getEnd());
     }
   
 }
