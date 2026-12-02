@@ -44,9 +44,13 @@ public final class TimeSlot {
     public LocalDateTime getEnd() {
         return end;
     }
+    /**
+     * returns the duration between start and end.
+     */
     public Duration getDuration() {
         return Duration.between(start, end);
     }
+    
     /**
      * Checks whether this interval overlaps another interval.
      *
@@ -56,17 +60,18 @@ public final class TimeSlot {
     public boolean overlaps(TimeSlot other) {
 
         Objects.requireNonNull(other, "TimeSlot cannot be null");
-
-        return start.isBefore(other.end)
-                && other.start.isBefore(end);
+        return start.isBefore(other.end) && other.start.isBefore(end);
     }
+    
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof TimeSlot other)) return false;
-
-        return start.equals(other.start)
-            && end.equals(other.end);
+        if (this == obj){
+            return true;
+        } 
+        if (!(obj instanceof TimeSlot other)){ 
+            return false;
+        }
+        return start.equals(other.start) && end.equals(other.end);
     }
 
     @Override
