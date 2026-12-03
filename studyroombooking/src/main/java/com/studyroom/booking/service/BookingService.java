@@ -1,1 +1,55 @@
+package com.studyroom.booking.service;
 
+import com.studyroom.booking.model.Booker;
+import com.studyroom.booking.model.Booking;
+import com.studyroom.booking.model.Room;
+import com.studyroom.booking.model.TimeSlot;
+import com.studyroom.booking.policy.EligibilityPolicy;
+import com.studyroom.booking.repository.BookingRepository;
+
+import java.util.Objects;
+import java.util.Set;
+
+public final class BookingService{
+
+  private final BookingRepository repository;
+  private final AvailabilityService availabilityService;
+  private final EligibilityPolicy eligibilityPolicy;
+
+  public BookingService(BookingRepository repository, AvailabilityService availabilityService, EligibilityPolicy eligibilityPolicy) {
+      this.repository = Objects.requireNonNull(repository);
+      this.availabilityService = Objects.requireNonNull(availabilityService);
+      this.eligibilityPolicy = Objects.requireNonNull(eligibilityPolicy);
+  }
+
+  public Booking createBooking(String bookingId, Booker booker, Room room, int groupSize, Set<String> requiredFeatures, TimeSlot timeSlot) {
+
+      Objects.requireNonNull(booker);
+      Objects.requireNonNull(room);
+      Objects.requireNonNull(timeSlot);
+      Objects.requireNonNull(requiredFeatures);
+      if (!availabilityService.isRoomAvailable(room, timeSlot)
+                || !room.canAccommodate(groupSize)
+                || !room.hasRequiredFeatures(requiredFeatures)) {
+          throw new IllegalStateException("Room is not available for this request");
+      }
+
+      Booking booking = new Booking(bookingId, room, booker, timeSlot);
+      if (!eligibilityPolicy.evaluate(booking, booker, room)) {
+          throw new IllegalStateException("Booker is not eligible");
+      }
+
+      repository.save(booking);
+      return booking;
+  }
+  public void cancelBooking(String bookingId) {
+        Objects.requireNonNull(bookingId, "Booking ID cannot be null");
+
+        Booking booking = repository.findById(bookingId)
+        .orElseThrow(() ->new IllegalArgumentException("Booking not found: " + bookingId));
+
+        booking.cancel();
+        repository.save(booking);
+    }
+}
+  
