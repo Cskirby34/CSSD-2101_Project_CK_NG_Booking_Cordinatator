@@ -1,5 +1,7 @@
 package com.studyroom.booking.model;
 
+import java.util.Collections;
+import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -7,10 +9,10 @@ public final class Room {
   private final String roomId;
   private final String name;
   private final int capacity;
-  private final Set<String> features;
+  private final Set<RoomFeatures> features;
   private final TimeSlot openingHours;
 
-  public Room(String roomId, String name, int capacity, Set<String> features, TimeSlot openingHours){
+  public Room(String roomId, String name, int capacity, Set<RoomFeatures> features, TimeSlot openingHours){
     this.roomId = Objects.requireNonNull(roomId, "Room id can not be null").strip();
     this.name = Objects.requireNonNull(name, "name can not be null").strip();
 
@@ -20,14 +22,14 @@ public final class Room {
     if (capacity<=0) throw new IllegalArgumentException("Capacity must be greater then zero");
     this.capacity=capacity;
 
-    this.features = Set.copyOf(Objects.requireNonNull(features, "Features cannot be null"));
+    this.features = features.isEmpty() ? Set.of() : Collections.unmodifiableSet(EnumSet.copyOf(features));
     this.openingHours = Objects.requireNonNull(openingHours, "Opening hours cannot be null");
   }
 
   public String getRoomId() { return roomId; }
   public String getName() { return name; }
   public int getCapacity() { return capacity; }
-  public Set<String> getFeatures() { return features; }
+  public Set<RoomFeatures> getFeatures() { return features; }
   public TimeSlot getOpeningHours() { return openingHours; }
 
   /**
@@ -40,9 +42,24 @@ public final class Room {
   /**
    * Checks whether the requested room has the necessary features.
    */
-  public boolean hasRequiredFeatures(Set<String> requiredFeatures){
+  public boolean hasRequiredFeatures(Set<RoomFeatures> requiredFeatures){
     Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
     return features.containsAll(requiredFeatures);
+  }
+
+  /**
+  * Return any requested features that this room lacks
+  * @parma requiredFeatures list of features the room is required
+  * @throws NullPointerException if the given Set is Null
+  */
+  public set<RoomFeatures> getMissingFeatures(Set<RoomFeatures> requiredFeatures){
+    Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
+    if (requiredFeatures.isEmpty()){
+      return Set.of();
+    }
+    EnumSet<RoomFeatures> missing = EnumSet.copyOf(requiredFeatures);
+    missing.removeAll(this.features);
+    return Collections.unmodifiableSet(missing);
   }
 
   /**
