@@ -1,3 +1,4 @@
+package com.studyroom.booking.model;
 
 /**
  * Represents the lifecycle states of a booking.

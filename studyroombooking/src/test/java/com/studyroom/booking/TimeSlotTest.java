@@ -1,5 +1,8 @@
+package com.studyroom.booking;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+import com.studyroom.booking.model.TimeSlot;
 
 import java.time.Duration;
 import java.time.LocalDateTime;

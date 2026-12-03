@@ -1,3 +1,4 @@
+package com.studyroom.booking.model;
 
 import java.util.Objects;
 
@@ -9,9 +10,7 @@ public final class Booker {
     private final String bookerId;
     private final String name;
     private final String email;
-    /**
-     *
-     */
+
     public Booker(String bookerId, String name, String email) {
 
         this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null");
@@ -43,7 +42,7 @@ public final class Booker {
     public String getEmail() {
         return email;
     }
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

@@ -1,3 +1,4 @@
+package com.studyroom.booking.model;
 
 import java.util.Objects;
 
@@ -5,27 +6,27 @@ import java.util.Objects;
  * Represents a reservation made by a booker for a specific room
  * during a particular time slot.
  */
-public final class Booking{
-  private final String bookingId;
-  private final Room room;
-  private final Booker booker;
-  private final TimeSlot timeSlot;
+public final class Booking {
+    private final String bookingId;
+    private final Room room;
+    private final Booker booker;
+    private final TimeSlot timeSlot;
 
-  private BookingStatus status;
-  
-  /**
-  * Creates a pending booking.
-  *
-  * @param bookingId unique booking identifier
-  * @param room that is being reserved
-  * @param booker the person making the reservation
-  * @param timeSlot the request reservation time
-  * @throws NullPointerException if an argument is null
-  * @throws IllegalArgumentException if argument is blank
-  */
-  public Booking(String bookingId, Room room, Booker booker, TimeSlot timeSlot) {
+    private BookingStatus status;
+
+    /**
+     * Creates a pending booking.
+     *
+     * @param bookingId unique booking identifier
+     * @param room that is being reserved
+     * @param booker the person making the reservation
+     * @param timeSlot the request reservation time
+     * @throws NullPointerException if an argument is null
+     * @throws IllegalArgumentException if argument is blank
+     */
+    public Booking(String bookingId, Room room, Booker booker, TimeSlot timeSlot) {
         this.bookingId = Objects.requireNonNull(bookingId, "Booking ID cannot be null").strip();
-    
+
         if (this.bookingId.isBlank()) {
             throw new IllegalArgumentException("Booking ID cannot be blank");
         }
@@ -35,8 +36,8 @@ public final class Booking{
         this.timeSlot = Objects.requireNonNull(timeSlot);
         this.status = BookingStatus.PENDING;
     }
-  
-  public String getBookingId() {
+
+    public String getBookingId() {
         return bookingId;
     }
     public Room getRoom() {
@@ -52,70 +53,70 @@ public final class Booking{
         return status;
     }
 
-  /**
-   *confrim the pending booking
-   * @throws IllegalArgumentException if status is not PENDING
-   */
-  public void confirm() {
-    if (status != BookingStatus.PENDING) {
-        throw new IllegalArgumentException("Only pending bookings can be confirmed");
-      }
+    /**
+     * Confirms the pending booking.
+     * @throws IllegalArgumentException if status is not PENDING
+     */
+    public void confirm() {
+        if (status != BookingStatus.PENDING) {
+            throw new IllegalArgumentException("Only pending bookings can be confirmed");
+        }
 
-      status = BookingStatus.CONFIRMED;
-  }
-  
-  /**
-   * cancels the person booking
-   * @throws IllegalArgumentException if BookingStatus is not PENDING
-   */
-  public void cancel(){
-    if (status==BookingStatus.CANCELLED){
-      return;
-    }
-    if (status != BookingStatus.CONFIRMED){
-      throw new IllegalArgumentException("Only Confrimed booking can be cancelled");
-    }
-    status = BookingStatus.CANCELLED;
-  }
-
-  /**
-   * marks a booking that is completed
-   * @throws IllegalArgumentException if status is not CONFRIMED
-   */
-  public void complete(){
-    
-    if (status != BookingStatus.CONFIRMED){
-      throw new IllegalArgumentException("Only Confrimed booking can be completed");
-    }
-    status = BookingStatus.COMPLETED;
-  }
-  
-  @Override
-  public boolean equals(Object obj) {
-    if (this == obj) {
-      return true;
+        status = BookingStatus.CONFIRMED;
     }
 
-    if (!(obj instanceof Booking other)) {
-        return false;
+    /**
+     * Cancels the booking.
+     * @throws IllegalArgumentException if status is not CONFIRMED
+     */
+    public void cancel(){
+        if (status==BookingStatus.CANCELLED){
+            return;
+        }
+        if (status != BookingStatus.CONFIRMED){
+            throw new IllegalArgumentException("Only Confrimed booking can be cancelled");
+        }
+        status = BookingStatus.CANCELLED;
     }
 
-    return bookingId.equals(other.bookingId);
-  }
+    /**
+     * Marks a booking as completed.
+     * @throws IllegalArgumentException if status is not CONFIRMED
+     */
+    public void complete(){
 
-  @Override
-  public int hashCode() {
-      return Objects.hash(bookingId);
-  }
+        if (status != BookingStatus.CONFIRMED){
+            throw new IllegalArgumentException("Only Confrimed booking can be completed");
+        }
+        status = BookingStatus.COMPLETED;
+    }
 
-  @Override
-  public String toString(){
-    return "Booking{" +
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+
+        if (!(obj instanceof Booking other)) {
+            return false;
+        }
+
+        return bookingId.equals(other.bookingId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(bookingId);
+    }
+
+    @Override
+    public String toString(){
+        return "Booking{" +
                 "bookingId='" + bookingId + '\'' +
                 ", room=" + room.getName() +
                 ", booker=" + booker +
                 ", timeSlot=" + timeSlot +
                 ", status=" + status +'}';
-  }
+    }
 
 }

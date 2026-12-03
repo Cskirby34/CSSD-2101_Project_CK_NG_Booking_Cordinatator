@@ -1,5 +1,7 @@
-import java.time.LocalDateTime;
+package com.studyroom.booking.model;
+
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 /**
@@ -12,7 +14,7 @@ public final class TimeSlot {
 
     private final LocalDateTime start;
     private final LocalDateTime end;
-    
+
     /**
      * Creates a valid time slot.
      *
@@ -33,24 +35,26 @@ public final class TimeSlot {
     }
 
     /**
-     * Return the start time for the booking.
+     * Returns the start time for the booking.
      */
     public LocalDateTime getStart() {
         return start;
     }
+
     /**
-     * Return the end time for the booking.
+     * Returns the end time for the booking.
      */
     public LocalDateTime getEnd() {
         return end;
     }
+
     /**
-     * returns the duration between start and end.
+     * Returns the duration between start and end.
      */
     public Duration getDuration() {
         return Duration.between(start, end);
     }
-    
+
     /**
      * Checks whether this interval overlaps another interval.
      *
@@ -62,13 +66,13 @@ public final class TimeSlot {
         Objects.requireNonNull(other, "TimeSlot cannot be null");
         return start.isBefore(other.end) && other.start.isBefore(end);
     }
-    
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj){
             return true;
-        } 
-        if (!(obj instanceof TimeSlot other)){ 
+        }
+        if (!(obj instanceof TimeSlot other)){
             return false;
         }
         return start.equals(other.start) && end.equals(other.end);
@@ -78,10 +82,9 @@ public final class TimeSlot {
     public int hashCode() {
         return Objects.hash(start, end);
     }
-    
+
     @Override
     public String toString() {
         return start + " to " + end;
     }
 }
-
