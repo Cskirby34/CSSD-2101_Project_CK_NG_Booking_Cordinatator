@@ -1,7 +1,7 @@
 package com.studyroom.booking.model;
 
 
-public enum Feature {
+public enum RoomFeatures {
     WHITEBOARD,
     MONITOR,
     VIDEO_CONFERENCING,
