@@ -3,7 +3,9 @@ package com.studyroom.booking.service;
 import com.studyroom.booking.model.Booking;
 import com.studyroom.booking.model.BookingStatus;
 import com.studyroom.booking.model.Room;
+import com.studyroom.booking.model.RoomFeatures;
 import com.studyroom.booking.model.TimeSlot;
+import com.studyroom.booking.repository.BookingRepository;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -90,7 +92,7 @@ public final class AvailabilityService {
     public List<Room> findAvailableRooms(Collection<Room> rooms,
                                          TimeSlot requestedTime,
                                          int groupSize,
-                                         Set<String> requiredFeatures) {
+                                         Set<RoomFeatures> requiredFeatures) {
         Objects.requireNonNull(rooms, "Rooms cannot be null");
         Objects.requireNonNull(requestedTime, "Requested time cannot be null");
         Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
