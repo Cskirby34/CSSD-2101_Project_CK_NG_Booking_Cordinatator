@@ -1,3 +1,5 @@
+package com.studyroom.booking.model;
+
 
 public enum Feature {
     WHITEBOARD,
