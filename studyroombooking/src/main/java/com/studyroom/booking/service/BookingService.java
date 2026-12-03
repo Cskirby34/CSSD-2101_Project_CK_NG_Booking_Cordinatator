@@ -3,10 +3,12 @@ package com.studyroom.booking.service;
 import com.studyroom.booking.model.Booker;
 import com.studyroom.booking.model.Booking;
 import com.studyroom.booking.model.Room;
+import com.studyroom.booking.model.RoomFeatures;
 import com.studyroom.booking.model.TimeSlot;
 import com.studyroom.booking.policy.EligibilityPolicy;
 import com.studyroom.booking.repository.BookingRepository;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -22,7 +24,7 @@ public final class BookingService{
       this.eligibilityPolicy = Objects.requireNonNull(eligibilityPolicy);
   }
 
-  public Booking createBooking(String bookingId, Booker booker, Room room, int groupSize, Set<String> requiredFeatures, TimeSlot timeSlot) {
+  public Booking createBooking(String bookingId, Booker booker, Room room, int groupSize, Set<RoomFeatures> requiredFeatures, TimeSlot timeSlot) {
 
       Objects.requireNonNull(booker);
       Objects.requireNonNull(room);
