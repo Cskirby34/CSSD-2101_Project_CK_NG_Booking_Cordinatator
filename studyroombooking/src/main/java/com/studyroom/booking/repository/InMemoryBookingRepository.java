@@ -30,6 +30,7 @@ public final class InMemoryBookingRepository implements BookingRepository {
     List<Booking> result = new ArrayList<>();
     for (Booking booking : bookingsById.values()) {
       if (booking.getRoom().getRoomId().equals(roomId.strip())
+              && booking.getStatus() == BookingStatus.CONFIRMED
               && booking.getTimeSlot().overlaps(requestedSlot)) {
         result.add(booking);
       }
