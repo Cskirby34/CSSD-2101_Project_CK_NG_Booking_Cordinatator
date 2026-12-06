@@ -29,9 +29,13 @@ public final class EligibilityResult {
      * @throws NullPointerException if reason is null
      */
     public static EligibilityResult rejected(String reason) {
-        return new EligibilityResult(false, Objects.requireNonNull(reason, "Reason cannot be null"));
+        Objects.requireNonNull(reason, "Reason cannot be null");
+        if (reason.isBlank()) {
+            throw new IllegalArgumentException("Rejection reason cannot be blank");
+        }
+        return new EligibilityResult(false, reason.strip());
     }
-
+    
     public boolean isEligible() {
         return eligible;
     }
