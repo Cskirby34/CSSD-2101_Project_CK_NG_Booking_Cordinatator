@@ -5,10 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.studyroom.booking.model.Booker;
-import com.studyroom.booking.model.Booking;
-import com.studyroom.booking.model.Room;
-import com.studyroom.booking.model.TimeSlot;
+import com.studyroom.booking.model.*;
 import com.studyroom.booking.service.AvailabilityService;
 
 import java.time.LocalDateTime;
@@ -31,7 +28,8 @@ class AvailabilityServiceTest {
     void setUp() {
         TimeSlot openingHours = slot(8, 20);
 
-        room = new Room("R1", "Room 101", 6, Set.of("projector", "whiteboard"), openingHours);
+        room = new Room("R1", "Room 101", 6,
+                Set.of(RoomFeatures.MONITOR, RoomFeatures.WHITEBOARD), openingHours);
         otherRoom = new Room("R2", "Room 102", 2, Set.of(), openingHours);
         booker = new Booker("U1", "Sam", "sam@example.com");
 
@@ -219,7 +217,7 @@ class AvailabilityServiceTest {
     @Test
     void findAvailableRoomsExcludesRoomsMissingRequiredFeatures() {
         List<Room> result = service.findAvailableRooms(
-                List.of(room, otherRoom), slot(10, 11), 1, Set.of("projector"));
+                List.of(room, otherRoom), slot(10, 11), 1, Set.of(RoomFeatures.MONITOR));
 
         assertEquals(List.of(room), result);
     }

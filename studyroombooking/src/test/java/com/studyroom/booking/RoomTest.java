@@ -3,6 +3,7 @@ package com.studyroom.booking;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.studyroom.booking.model.Room;
+import com.studyroom.booking.model.RoomFeatures;
 import com.studyroom.booking.model.TimeSlot;
 
 import java.time.LocalDateTime;
@@ -14,7 +15,7 @@ class RoomTest {
     private final LocalDateTime start =
             LocalDateTime.of(2026, 5, 1, 9, 0);
 
-    private Room createRoom(Set<String> features) {
+    private Room createRoom(Set<RoomFeatures> features) {
         return new Room(
                 "  R101  ",
                 "  Quiet Study Room  ",
@@ -25,7 +26,7 @@ class RoomTest {
 
     @Test
     void trimsRoomIdAndName() {
-        Room room = createRoom(Set.of("whiteboard"));
+        Room room = createRoom(Set.of(RoomFeatures.WHITEBOARD));
 
         assertEquals("R101", room.getRoomId());
         assertEquals("Quiet Study Room", room.getName());
@@ -62,23 +63,24 @@ class RoomTest {
 
     @Test
     void checksRequiredFeatures() {
-        Room room = createRoom(Set.of("whiteboard", "projector"));
+        Room room = createRoom(Set.of(RoomFeatures.WHITEBOARD, RoomFeatures.MONITOR));
 
-        assertTrue(room.hasRequiredFeatures(Set.of("whiteboard")));
+        assertTrue(room.hasRequiredFeatures(Set.of(RoomFeatures.WHITEBOARD)));
         assertTrue(room.hasRequiredFeatures(Set.of()));
-        assertFalse(room.hasRequiredFeatures(Set.of("whiteboard", "computer")));
+        assertFalse(room.hasRequiredFeatures(
+                Set.of(RoomFeatures.WHITEBOARD, RoomFeatures.VIDEO_CONFERENCING)));
     }
 
     @Test
     void copiedFeaturesCannotBeChangedThroughOriginalSet() {
-        Set<String> features = new HashSet<>(Set.of("whiteboard"));
+        Set<RoomFeatures> features = new HashSet<>(Set.of(RoomFeatures.WHITEBOARD));
         Room room = createRoom(features);
 
-        features.add("projector");
+        features.add(RoomFeatures.MONITOR);
 
-        assertEquals(Set.of("whiteboard"), room.getFeatures());
+        assertEquals(Set.of(RoomFeatures.WHITEBOARD), room.getFeatures());
         assertThrows(UnsupportedOperationException.class,
-                () -> room.getFeatures().add("projector"));
+                () -> room.getFeatures().add(RoomFeatures.MONITOR));
     }
 
     @Test

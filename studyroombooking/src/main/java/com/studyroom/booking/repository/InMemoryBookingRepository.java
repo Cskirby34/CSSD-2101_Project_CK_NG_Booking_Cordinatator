@@ -1,4 +1,4 @@
-package com.studyroom.booking.respository;
+package com.studyroom.booking.repository;
 
 import com.studyroom.booking.model.Booking;
 import com.studyroom.booking.model.TimeSlot;
@@ -10,7 +10,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-public final class InMemoryBookingRepository implements BookingRepositroy {
+public final class InMemoryBookingRepository implements BookingRepository {
 
   private final Map<String, Booking> bookingsById = new LinkedHashMap<>();
 

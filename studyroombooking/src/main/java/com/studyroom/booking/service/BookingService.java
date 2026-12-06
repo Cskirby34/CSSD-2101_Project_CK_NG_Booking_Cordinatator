@@ -1,5 +1,5 @@
 package com.studyroom.booking.service;
-
+import com.studyroom.booking.policy.EligibilityResult;
 import com.studyroom.booking.model.Booker;
 import com.studyroom.booking.model.Booking;
 import com.studyroom.booking.model.Room;
@@ -37,7 +37,8 @@ public final class BookingService{
       }
 
       Booking booking = new Booking(bookingId, room, booker, timeSlot);
-      if (!eligibilityPolicy.evaluate(booking, booker, room)) {
+      EligibilityResult result = eligibilityPolicy.evaluate(booking, booker, room);
+      if (!result.isEligible()) {
           throw new IllegalStateException("Booker is not eligible");
       }
 
