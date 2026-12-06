@@ -24,13 +24,10 @@ public final class TimeSlot {
      * @throws IllegalArgumentException if end is not after start
      */
     public TimeSlot(LocalDateTime start, LocalDateTime end) {
-        this.start = Objects.requireNonNull(
-                start, "Start time cannot be null");
-        this.end = Objects.requireNonNull(
-                end, "End time cannot be null");
+        this.start = Objects.requireNonNull(start, "Start time cannot be null");
+        this.end = Objects.requireNonNull(end, "End time cannot be null");
         if (!end.isAfter(start)) {
-            throw new IllegalArgumentException(
-                    "End time must be after start time");
+            throw new IllegalArgumentException("End time must be after start time");
         }
     }
 
@@ -62,7 +59,6 @@ public final class TimeSlot {
      * @return true if the intervals overlap
      */
     public boolean overlaps(TimeSlot other) {
-
         Objects.requireNonNull(other, "TimeSlot cannot be null");
         return start.isBefore(other.end) && other.start.isBefore(end);
     }
