@@ -1,10 +1,7 @@
 package com.studyroom.booking.model;
 
 import java.time.LocalTime;
-import java.util.Collections;
-import java.util.EnumSet;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 public final class Room {
   private final String roomId;
