@@ -1,6 +1,7 @@
 package com.studyroom.booking.repository;
 
 import com.studyroom.booking.model.Booking;
+import com.studyroom.booking.model.BookingStatus;
 import com.studyroom.booking.model.TimeSlot;
 
 import java.util.*;
@@ -30,6 +31,20 @@ public final class InMemoryBookingRepository implements BookingRepository {
     for (Booking booking : bookingsById.values()) {
       if (booking.getRoom().getRoomId().equals(roomId.strip())
               && booking.getTimeSlot().overlaps(requestedSlot)) {
+        result.add(booking);
+      }
+    }
+    return result;
+  }
+
+  @Override
+  public List<Booking> findActiveBookingsByBooker(String bookerId) {
+    Objects.requireNonNull(bookerId, "Booker ID cannot be null");
+
+    List<Booking> result = new ArrayList<>();
+    for (Booking booking : bookingsById.values()) {
+      if (booking.getBooker().getBookerId().equals(bookerId.strip())
+              && booking.getStatus() == BookingStatus.CONFIRMED) {
         result.add(booking);
       }
     }
