@@ -35,6 +35,10 @@ public final class BookingService{
                 || !room.hasRequiredFeatures(requiredFeatures)) {
           throw new IllegalStateException("Room is not available for this request");
       }
+      List<Booking> conflicts = availabilityService.getConflictingBookings(room, timeSlot);
+        if (!conflicts.isEmpty()) {
+            throw new IllegalStateException("Room conflicts with existing booking: " + conflicts.get(0).getBookingId());
+      }
 
       Booking booking = new Booking(bookingId, room, booker, timeSlot);
       EligibilityResult result = eligibilityPolicy.evaluate(booking, booker, room);
@@ -42,6 +46,7 @@ public final class BookingService{
           throw new IllegalStateException("Booker is not eligible");
       }
 
+      booking.confirm();
       repository.save(booking);
       return booking;
   }
