@@ -55,11 +55,12 @@ public final class Booking {
 
     /**
      * Confirms the pending booking.
+     *
      * @throws IllegalArgumentException if status is not PENDING
      */
     public void confirm() {
         if (status != BookingStatus.PENDING) {
-            throw new IllegalArgumentException("Only pending bookings can be confirmed");
+            throw new IllegalStateException("Only pending bookings can be confirmed");
         }
 
         status = BookingStatus.CONFIRMED;
@@ -67,6 +68,8 @@ public final class Booking {
 
     /**
      * Cancels the booking.
+     * Idemptent: if the booking is alreadt canceld, this mehtod does nothing
+     *
      * @throws IllegalArgumentException if status is not CONFIRMED
      */
     public void cancel(){
@@ -74,19 +77,19 @@ public final class Booking {
             return;
         }
         if (status != BookingStatus.CONFIRMED){
-            throw new IllegalArgumentException("Only Confrimed booking can be cancelled");
+            throw new IllegalStateException("Only Confrimed booking can be cancelled");
         }
         status = BookingStatus.CANCELLED;
     }
 
     /**
      * Marks a booking as completed.
+     *
      * @throws IllegalArgumentException if status is not CONFIRMED
      */
     public void complete(){
-
         if (status != BookingStatus.CONFIRMED){
-            throw new IllegalArgumentException("Only Confrimed booking can be completed");
+            throw new IllegalStateException("Only Confrimed booking can be completed");
         }
         status = BookingStatus.COMPLETED;
     }

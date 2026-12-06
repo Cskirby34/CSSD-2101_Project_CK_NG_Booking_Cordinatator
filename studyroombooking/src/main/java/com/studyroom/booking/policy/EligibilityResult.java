@@ -29,15 +29,35 @@ public final class EligibilityResult {
      * @throws NullPointerException if reason is null
      */
     public static EligibilityResult rejected(String reason) {
-        return new EligibilityResult(false, Objects.requireNonNull(reason, "Reason cannot be null"));
+        Objects.requireNonNull(reason, "Reason cannot be null");
+        if (reason.isBlank()) {
+            throw new IllegalArgumentException("Rejection reason cannot be blank");
+        }
+        return new EligibilityResult(false, reason.strip());
     }
-
+    
     public boolean isEligible() {
         return eligible;
     }
 
     public String getReason() {
         return reason;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof EligibilityResult other)) {
+            return false;
+        }
+        return eligible == other.eligible && reason.equals(other.reason);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(eligible, reason);
     }
 
     @Override

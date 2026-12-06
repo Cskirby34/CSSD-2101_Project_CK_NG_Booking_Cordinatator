@@ -1,9 +1,7 @@
 package com.studyroom.booking.model;
 
-import java.util.Collections;
-import java.util.EnumSet;
-import java.util.Objects;
-import java.util.Set;
+import java.time.LocalTime;
+import java.util.*;
 
 public final class Room {
   private final String roomId;
@@ -63,11 +61,39 @@ public final class Room {
   }
 
   /**
-   * Checks if the booking falls during the room's opening hours.
+   * Checks whether the requested time slot falls within the room's daily operating hours
+   * on a single calendar day.
    */
-  public boolean isOpenDuring(TimeSlot requestedTime){
-    Objects.requireNonNull(requestedTime, "Requested time cannot be null");
-    return !requestedTime.getStart().isBefore(openingHours.getStart()) && !requestedTime.getEnd().isAfter(openingHours.getEnd());
+  public boolean isOpenDuring(TimeSlot requestedTime) {
+      Objects.requireNonNull(requestedTime, "Requested time cannot be null");
+      if (!requestedTime.getStart().toLocalDate().equals(requestedTime.getEnd().toLocalDate())) {
+          return false;
+      }
+      LocalTime reqStart = requestedTime.getStart().toLocalTime();
+      LocalTime reqEnd = requestedTime.getEnd().toLocalTime();
+      LocalTime open = openingHours.getStart().toLocalTime();
+      LocalTime close = openingHours.getEnd().toLocalTime();
+      return !reqStart.isBefore(open) && !reqEnd.isAfter(close);
   }
+  @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof Room other)) {
+            return false;
+        }
+        return roomId.equals(other.roomId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(roomId);
+    }
+
+    @Override
+    public String toString() {
+        return "Room{" + "roomId='" + roomId + '\'' + ", name='" + name + '\'' + ", capacity=" + capacity + '}';
+    }
 
 }

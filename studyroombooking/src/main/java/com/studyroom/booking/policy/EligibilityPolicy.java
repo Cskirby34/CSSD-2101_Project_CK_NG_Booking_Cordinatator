@@ -7,8 +7,8 @@ import com.studyroom.booking.model.Room;
 /**
  * Checks if the booker booking for a room is valid.
  */
+@FunctionalInterface
 public interface EligibilityPolicy {
-
     /**
      * @param booking the booking being evaluated
      * @param booker the person making the booking

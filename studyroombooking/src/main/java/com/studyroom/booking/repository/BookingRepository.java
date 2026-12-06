@@ -13,4 +13,6 @@ public interface BookingRepository {
   Optional<Booking> findById(String bookingId);
 
   List<Booking> findOverLappingBookings(String roomId, TimeSlot requestedSlot);
+
+  List<Booking> findActiveBookingsByBooker(String bookerId);
 }
