@@ -48,11 +48,11 @@ public final class Room {
   }
 
   /**
-  * Return any requested features that this room lacks
-  * @parma requiredFeatures list of features the room is required
-  * @throws NullPointerException if the given Set is Null
-  */
-  public set<RoomFeatures> getMissingFeatures(Set<RoomFeatures> requiredFeatures){
+   * Return any requested features that this room lacks
+   * @param requiredFeatures list of features the room is required
+   * @throws NullPointerException if the given Set is Null
+   */
+  public Set<RoomFeatures> getMissingFeatures(Set<RoomFeatures> requiredFeatures){
     Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
     if (requiredFeatures.isEmpty()){
       return Set.of();

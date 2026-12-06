@@ -5,7 +5,6 @@ import com.studyroom.booking.model.BookingStatus;
 import com.studyroom.booking.model.Room;
 import com.studyroom.booking.model.RoomFeatures;
 import com.studyroom.booking.model.TimeSlot;
-import com.studyroom.booking.repository.BookingRepository;
 
 import java.util.ArrayList;
 import java.util.Collection;
