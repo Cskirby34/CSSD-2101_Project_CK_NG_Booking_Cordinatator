@@ -12,12 +12,9 @@ public final class Booker {
     private final String email;
 
     public Booker(String bookerId, String name, String email) {
-
-        this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null");
-
-        this.name = Objects.requireNonNull(name, "Name cannot be null");
-
-        this.email = Objects.requireNonNull(email, "Email cannot be null");
+        this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null").strip();
+        this.name = Objects.requireNonNull(name, "Name cannot be null").strip();
+        this.email = Objects.requireNonNull(email, "Email cannot be null").strip();
 
         if (bookerId.isBlank()) {
             throw new IllegalArgumentException("Booker ID cannot be blank");
