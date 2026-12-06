@@ -6,7 +6,7 @@ import com.studyroom.booking.model.TimeSlot;
 
 import java.util.*;
 
-public final class InMemoryBookingRepository implements BookingRepository {
+public  class InMemoryBookingRepository implements BookingRepository {
 
   private final Map<String, Booking> bookingsById = new LinkedHashMap<>();
 
