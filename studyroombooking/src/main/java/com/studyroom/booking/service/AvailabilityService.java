@@ -6,11 +6,7 @@ import com.studyroom.booking.model.Room;
 import com.studyroom.booking.model.RoomFeatures;
 import com.studyroom.booking.model.TimeSlot;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 
 /**
  * Checks room availability against the existing bookings.
