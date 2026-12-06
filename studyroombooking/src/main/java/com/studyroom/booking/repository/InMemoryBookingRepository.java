@@ -3,12 +3,7 @@ package com.studyroom.booking.repository;
 import com.studyroom.booking.model.Booking;
 import com.studyroom.booking.model.TimeSlot;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
+import java.util.*;
 
 public final class InMemoryBookingRepository implements BookingRepository {
 
