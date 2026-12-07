@@ -15,7 +15,7 @@ import java.util.*;
  * 1. the slot falls inside the room's opening hours, and
  * 2. no active booking for that room overlaps the slot.
  *
- * Cancelled and rejected bookings do not block a room.
+ * Cancelled bookings do not block a room.
  */
 public final class AvailabilityService {
 
@@ -105,10 +105,9 @@ public final class AvailabilityService {
 
     /**
      * Only bookings that are still active hold a room.
-     * Cancelled and rejected bookings free the time slot.
+     * Cancelled bookings free the time slot.
      */
     private boolean blocksRoom(Booking booking) {
-        BookingStatus status = booking.getStatus();
-        return status != BookingStatus.CANCELLED && status != BookingStatus.REJECTED;
+        return booking.getStatus() != BookingStatus.CANCELLED;
     }
 }
