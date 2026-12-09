@@ -3,7 +3,9 @@ package com.studyroom.booking.model;
 import java.util.Objects;
 
 /**
- * Represents a person who can make room bookings.
+ * Immutable entity representing an authorized user who can reserve study rooms.
+ *
+ * <p>Equality is defined by unique {@code bookerId} identity.</p>
  */
 public final class Booker {
 
@@ -11,6 +13,15 @@ public final class Booker {
     private final String name;
     private final String email;
 
+    /**
+     * Constructs a validated {@code Booker}.
+     *
+     * @param bookerId unique user identifier
+     * @param name     full display name of the booker
+     * @param email    valid contact email address
+     * @throws NullPointerException     if any argument is null
+     * @throws IllegalArgumentException if any field is blank or {@code email} has invalid syntax
+     */
     public Booker(String bookerId, String name, String email) {
         this.bookerId = Objects.requireNonNull(bookerId, "Booker ID cannot be null").strip();
         this.name = Objects.requireNonNull(name, "Name cannot be null").strip();
@@ -28,14 +39,28 @@ public final class Booker {
         }
     }
 
+    /**
+     * Returns the unique identifier for this booker.
+     *
+     * @return stripped non-blank booker ID
+     */
     public String getBookerId() {
         return bookerId;
     }
 
+    /**
+     * Returns the display name of this booker.
+     *
+     * @return stripped non-blank name
+     */
     public String getName() {
         return name;
     }
-
+    /**
+     * Returns the email address of this booker.
+     *
+     * @return validated email address
+     */
     public String getEmail() {
         return email;
     }
