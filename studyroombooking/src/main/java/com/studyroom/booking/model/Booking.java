@@ -3,8 +3,12 @@ package com.studyroom.booking.model;
 import java.util.Objects;
 
 /**
- * Represents a reservation made by a booker for a specific room
- * during a particular time slot.
+ * Domain entity representing a reservation of a {@link Room} by a {@link Booker}
+ * during a specific {@link TimeSlot}.
+ *
+ * <p>Lifecycle transitions are strictly encapsulated: a booking begins as
+ * {@link BookingStatus#PENDING} and may transition to {@link BookingStatus#CONFIRMED},
+ * and subsequently to {@link BookingStatus#CANCELLED} or {@link BookingStatus#COMPLETED}.</p>
  */
 public final class Booking {
     private final String bookingId;
@@ -15,14 +19,14 @@ public final class Booking {
     private BookingStatus status;
 
     /**
-     * Creates a pending booking.
+     * Creates a new reservation in the {@link BookingStatus#PENDING} state.
      *
-     * @param bookingId unique booking identifier
-     * @param room that is being reserved
-     * @param booker the person making the reservation
-     * @param timeSlot the request reservation time
-     * @throws NullPointerException if an argument is null
-     * @throws IllegalArgumentException if argument is blank
+     * @param bookingId unique reservation identifier
+     * @param room      study room being reserved
+     * @param booker    user requesting the reservation
+     * @param timeSlot  requested reservation time window
+     * @throws NullPointerException     if any argument is null
+     * @throws IllegalArgumentException if {@code bookingId} is blank
      */
     public Booking(String bookingId, Room room, Booker booker, TimeSlot timeSlot) {
         this.bookingId = Objects.requireNonNull(bookingId, "Booking ID cannot be null").strip();
