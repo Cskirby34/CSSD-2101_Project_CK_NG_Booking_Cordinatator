@@ -6,6 +6,10 @@ import com.studyroom.booking.model.TimeSlot;
 import java.util.List;
 import java.util.Optional;
 
+/**
+ * Repository abstraction decoupling domain services and policies from
+ * reservation storage and query mechanics.
+ */
 public interface BookingRepository {
   /**
    * Persists a new booking or updates the state of an existing booking.
