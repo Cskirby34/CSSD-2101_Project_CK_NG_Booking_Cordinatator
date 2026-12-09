@@ -5,7 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.studyroom.booking.model.*;
+import com.studyroom.booking.model.Booker;
+import com.studyroom.booking.model.Booking;
+import com.studyroom.booking.model.Room;
+import com.studyroom.booking.model.RoomFeatures;
+import com.studyroom.booking.model.TimeSlot;
 import com.studyroom.booking.service.AvailabilityService;
 
 import java.time.LocalDateTime;
