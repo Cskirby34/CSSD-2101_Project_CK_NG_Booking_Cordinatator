@@ -10,6 +10,8 @@ import com.studyroom.booking.model.Room;
 @FunctionalInterface
 public interface EligibilityPolicy {
     /**
+     * Evaluates whether the candidate booking complies with policy rules.
+     *
      * @param booking the booking being evaluated
      * @param booker the person making the booking
      * @param room the room being requested
