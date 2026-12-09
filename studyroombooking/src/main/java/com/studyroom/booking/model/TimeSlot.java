@@ -57,6 +57,7 @@ public final class TimeSlot {
      *
      * @param other the interval to compare
      * @return true if the intervals overlap
+     * @throws NullPointerException if {@code other} is null
      */
     public boolean overlaps(TimeSlot other) {
         Objects.requireNonNull(other, "TimeSlot cannot be null");
