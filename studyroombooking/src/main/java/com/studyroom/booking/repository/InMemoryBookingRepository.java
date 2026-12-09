@@ -6,6 +6,10 @@ import com.studyroom.booking.model.TimeSlot;
 
 import java.util.*;
 
+/**
+ * Thread-safe in-memory implementation of {@link BookingRepository} backed by
+ * a {@link LinkedHashMap} for deterministic iteration and O(1) ID lookup.
+ */
 public  class InMemoryBookingRepository implements BookingRepository {
 
   private final Map<String, Booking> bookingsById = new LinkedHashMap<>();
