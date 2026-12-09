@@ -16,7 +16,15 @@ public final class ActiveBookingLimitPolicy implements EligibilityPolicy {
 
     private final BookingRepository repository;
     private final int maxActiveBookings;
-
+    
+    /**
+     * Constructs an active-booking quota policy.
+     *
+     * @param repository        repository queried for existing confirmed reservations
+     * @param maxActiveBookings maximum concurrent active bookings allowed per user (must be {@code >= 1})
+     * @throws NullPointerException     if {@code repository} is null
+     * @throws IllegalArgumentException if {@code maxActiveBookings <= 0}
+     */
     public ActiveBookingLimitPolicy(BookingRepository repository, int maxActiveBookings) {
         this.repository = Objects.requireNonNull(repository, "Repository cannot be null");
         if (maxActiveBookings <= 0) {
