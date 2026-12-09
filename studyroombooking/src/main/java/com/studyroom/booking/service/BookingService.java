@@ -13,12 +13,24 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * Transactional application service coordinating reservation creation, validation,
+ * policy enforcement, confirmation, and idempotent cancellation.
+ */
 public final class BookingService{
 
     private final BookingRepository repository;
     private final AvailabilityService availabilityService;
     private final EligibilityPolicy eligibilityPolicy;
-
+    
+    /**
+     * Constructs a {@code BookingService} with injected collaborators.
+     *
+     * @param repository          persistence abstraction for storing bookings
+     * @param availabilityService query service for conflict and opening-hour checks
+     * @param eligibilityPolicy   pluggable strategy for user booking rules
+     * @throws NullPointerException if any dependency is null
+     */
     public BookingService(BookingRepository repository, AvailabilityService availabilityService, EligibilityPolicy eligibilityPolicy) {
         this.repository = Objects.requireNonNull(repository);
         this.availabilityService = Objects.requireNonNull(availabilityService);
@@ -27,6 +39,20 @@ public final class BookingService{
 
     // synchronized: the availability check and the save must happen as one step,
     // otherwise two threads can both see the room as free and both book it.
+    /**
+     * Validates, evaluates policy rules, confirms, and persists a new booking.
+     *
+     * @param bookingId        unique reservation identifier
+     * @param booker           user making the reservation
+     * @param room             target study room
+     * @param groupSize        number of attendees
+     * @param requiredFeatures required equipment/accessibility features
+     * @param timeSlot         requested time interval
+     * @return the newly confirmed {@link Booking}
+     * @throws NullPointerException     if any argument is null
+     * @throws IllegalArgumentException if {@code bookingId} is blank
+     * @throws IllegalStateException    if room constraints, schedule availability, or policy rules fail
+     */
     public synchronized Booking createBooking(String bookingId, Booker booker, Room room, int groupSize, Set<RoomFeatures> requiredFeatures, TimeSlot timeSlot) {
 
         Objects.requireNonNull(booker);
@@ -54,6 +80,14 @@ public final class BookingService{
         return booking;
     }
 
+    /**
+     * Cancels an existing confirmed booking and persists the updated status.
+     *
+     * @param bookingId unique identifier of the booking to cancel
+     * @throws NullPointerException     if {@code bookingId} is null
+     * @throws IllegalArgumentException if no booking exists with {@code bookingId}
+     * @throws IllegalStateException    if the booking cannot transition to {@code CANCELLED}
+     */
     public synchronized void cancelBooking(String bookingId) {
         Objects.requireNonNull(bookingId, "Booking ID cannot be null");
 
