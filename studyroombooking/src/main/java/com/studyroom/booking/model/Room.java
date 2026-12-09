@@ -3,6 +3,13 @@ package com.studyroom.booking.model;
 import java.time.LocalTime;
 import java.util.*;
 
+/**
+ * Immutable domain entity representing a physical study room.
+ *
+ * <p>Acts as the GRASP <i>Information Expert</i> for room-level constraints,
+ * evaluating group capacity, required equipment, and daily operating hours.
+ * Features are defensively copied into an unmodifiable {@link EnumSet}.</p>
+ */
 public final class Room {
   private final String roomId;
   private final String name;
@@ -10,6 +17,17 @@ public final class Room {
   private final Set<RoomFeatures> features;
   private final TimeSlot openingHours;
 
+  /**
+   * Constructs a validated {@code Room}.
+   *
+   * @param roomId       unique room identifier
+   * @param name         human-readable room name
+   * @param capacity     maximum occupancy (must be strictly positive)
+   * @param features     set of available {@link RoomFeatures} (may be empty, must not be null)
+   * @param openingHours daily operating window represented by its start and end times
+   * @throws NullPointerException     if any reference parameter is null
+   * @throws IllegalArgumentException if {@code roomId} or {@code name} is blank, or {@code capacity <= 0}
+   */
   public Room(String roomId, String name, int capacity, Set<RoomFeatures> features, TimeSlot openingHours){
     this.roomId = Objects.requireNonNull(roomId, "Room id can not be null").strip();
     this.name = Objects.requireNonNull(name, "name can not be null").strip();
@@ -32,13 +50,19 @@ public final class Room {
 
   /**
    * Checks whether the room can accommodate a group.
+   * @param groupSize number of attendees
+   * @return {@code true} if {@code 1 <= groupSize <= capacity}; {@code false} otherwise
    */
   public boolean canAccommodate(int groupSize) {
     return groupSize > 0 && groupSize <= capacity;
   }
 
   /**
-   * Checks whether the requested room has the necessary features.
+   * Checks whether this room provides all requested equipment/accessibility features.
+   *
+   * @param requiredFeatures set of required features (may be empty)
+   * @return {@code true} if all required features are present
+   * @throws NullPointerException if {@code requiredFeatures} is null
    */
   public boolean hasRequiredFeatures(Set<RoomFeatures> requiredFeatures){
     Objects.requireNonNull(requiredFeatures, "Required features cannot be null");
@@ -47,6 +71,7 @@ public final class Room {
 
   /**
    * Return any requested features that this room lacks
+   *
    * @param requiredFeatures list of features the room is required
    * @throws NullPointerException if the given Set is Null
    */
@@ -61,8 +86,12 @@ public final class Room {
   }
 
   /**
-   * Checks whether the requested time slot falls within the room's daily operating hours
-   * on a single calendar day.
+   * Verifies that {@code requestedTime} starts and ends on the same calendar day
+   * and falls completely within this room's daily opening and closing times.
+   *
+   * @param requestedTime candidate reservation interval
+   * @return {@code true} if the slot is within daily operating hours
+   * @throws NullPointerException if {@code requestedTime} is null
    */
   public boolean isOpenDuring(TimeSlot requestedTime) {
       Objects.requireNonNull(requestedTime, "Requested time cannot be null");
