@@ -23,10 +23,12 @@ public final class EligibilityResult {
     }
 
     /**
-     * Creates a result for a rejected booking.
+     * Creates a rejected eligibility result with a diagnostic message.
      *
-     * @param reason why the booking is not allowed
-     * @throws NullPointerException if reason is null
+     * @param reason human-readable explanation of why the booking was denied
+     * @return an {@code EligibilityResult} with {@code isEligible() == false}
+     * @throws NullPointerException     if {@code reason} is null
+     * @throws IllegalArgumentException if {@code reason} is blank
      */
     public static EligibilityResult rejected(String reason) {
         Objects.requireNonNull(reason, "Reason cannot be null");
