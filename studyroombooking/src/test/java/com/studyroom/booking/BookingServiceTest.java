@@ -251,4 +251,49 @@ class BookingServiceTest {
         assertThrows(NullPointerException.class,
                 () -> new BookingService(repository, availabilityService, null));
     }
+
+    // ---------- extra cases for the behaviour table ----------
+
+    @Test
+    void createBookingAllowsBackToBackBookings() {
+        availabilityBookings.add(new Booking("EXISTING", room, booker, slot(10, 11)));
+
+        Booking booking = service.createBooking("B1", booker, room, 4, Set.of(), slot(11, 12));
+
+        assertNotNull(booking);
+    }
+
+    @Test
+    void createBookingAllowsSlotExactlyMatchingOpeningHours() {
+        Booking booking = service.createBooking("B1", booker, room, 4, Set.of(), slot(8, 20));
+
+        assertNotNull(booking);
+    }
+
+    @Test
+    void groupOverCapacityByOneIsRejectedAndNothingIsSaved() {
+        assertThrows(IllegalStateException.class,
+                () -> service.createBooking("B1", booker, room, 7, Set.of(), slot(10, 11)));
+
+        assertFalse(repository.findById("B1").isPresent());
+    }
+
+    @Test
+    void conflictingRequestIsRejectedAndNothingIsSaved() {
+        availabilityBookings.add(new Booking("EXISTING", room, booker, slot(10, 11)));
+
+        assertThrows(IllegalStateException.class, () -> createValidBooking("B1"));
+
+        assertFalse(repository.findById("B1").isPresent());
+    }
+
+    @Test
+    void cancellingTwiceDoesNothingTheSecondTime() {
+        createValidBooking("B1");
+
+        service.cancelBooking("B1");
+        service.cancelBooking("B1");
+
+        assertEquals(BookingStatus.CANCELLED, repository.findById("B1").get().getStatus());
+    }
 }
